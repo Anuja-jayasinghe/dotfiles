@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Suite"
+  short_description: "Full UI/UX overhaul: audit, redesign, motion, cleanup, performance"
+  default_prompt: "Use $design-suite in full mode on this app: audit it, redesign it, polish the motion, clean up and optimize."
