@@ -36,6 +36,7 @@ One folder per tool, so any single config can be shared as a link to its folder 
 ## Status
 
 - Done: Windows terminal, PowerShell profile, Git, lazygit, VS Code, agent instructions + skills, SSH aliases, package lists, doctor, chezmoi hooks, Bitwarden (`bitwarden/`), NAPS2 scanning for the HP Scanjet 200 (`naps2/`).
+- Agent skills for Claude Code and Codex live in `agents/skills/`. `agents/sync-skills.sh` copies them into `~/.claude/skills` and `~/.codex/skills` (`--dry-run` first); large skills are pinned in `agents/skills/EXTERNAL.md`. `design-suite` is the entry point for a full UI/UX overhaul.
 - Remote access (Tailscale, Remote Desktop, SSH, RustDesk) is set up by toolnest's `just remote-access`; the bootstrap offers it as an optional part and the doctor checks it.
 - Phase 4: T3 Code installed (`t3code/`), wallpaper collection in `assets/wallpapers/`. The preferences, wallpaper and WSL scripts moved to toolnest (`just windows-preferences`, `just wallpaper`, `just wsl-setup`).
 - Not yet: tracked T3 keybindings/themes, a wallpaper gallery, tmux, Mac-side verification.

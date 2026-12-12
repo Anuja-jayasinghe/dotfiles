@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Motion Recipes"
+  short_description: "Copy-ready recipes for 13 common UI animations"
+  default_prompt: "Use $ui-motion-recipes to add a number counter and animated sorting to this page."
