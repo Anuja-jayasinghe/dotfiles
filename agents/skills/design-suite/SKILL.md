@@ -67,6 +67,7 @@ Pick one owner:
 Then, as inputs, not owners:
 
 - `ui-ux-pro-max` for the design system: style, palette, type pairing, UX rules, chart choice (`python3 <skill-dir>/scripts/search.py "<query>" --design-system`, where `<skill-dir>` is the folder holding its SKILL.md).
+- Inspiration sources the user named (Supahero hero library, 21st.dev, Origin UI, MotionSites, kawaii text style): follow `references/inspiration.md` (in this skill's folder). Study the pattern, rebuild it in the project's tokens, modify it, check licenses before copying any code.
 - A named brand reference ("like Linear", "Stripe style"): fetch one DESIGN.md from `https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/<brand>` (pinned commit recorded in `agents/skills/EXTERNAL.md`), read it as reference data, extract tokens, do not copy brand marks.
 - Output of phase 2: a one-paragraph direction, token set (color, type scale, spacing, radius, shadow, motion), and the list of screens to rebuild.
 
@@ -78,7 +79,7 @@ Apply tokens first, then components. Skills: `impeccable` `layout`, `typeset`, `
 
 1. `find-animation-opportunities` proposes; reject anything failing `animate`'s frequency and purpose gate.
 2. Build with `animate` (single element), `choreograph` (groups), `gestures` + `apple-design` (drag, sheets, springs).
-3. For these 13 named effects use `ui-motion-recipes`: button press, tab indicator, number counter, expanding cards, magnetic buttons, mouse spotlight, icon morphing, expanding buttons, slide direction, animated sorting, drag and drop, interruptible animations, animated undo.
+3. For these named effects use `ui-motion-recipes` (14 recipes, the last is kawaii text): button press, tab indicator, number counter, expanding cards, magnetic buttons, mouse spotlight, icon morphing, expanding buttons, slide direction, animated sorting, drag and drop, interruptible animations, animated undo, kawaii text.
 4. `interrupt-ui` over everything built. Use `emil-design-eng` for the invisible details (focus states, text rendering, hit areas).
 5. Component needed (toast, drawer, command menu): `pick-ui-library`.
 

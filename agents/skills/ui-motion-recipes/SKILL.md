@@ -1,6 +1,6 @@
 ---
 name: ui-motion-recipes
-description: Copy-ready recipes for 13 common UI animations - button press, tab indicator, number counter, expanding cards, magnetic buttons, mouse spotlight, icon morphing, expanding buttons, slide direction, animated sorting, drag and drop, interruptible animations, animated undo. Use when the user asks to add, fix, or polish one of these specific effects, or says "animate these". Gives the technique, working code, timing, reduced-motion and interruption rules for each. Defers motion philosophy to Emil Kowalski's skills (animate, choreograph, gestures, interrupt-ui).
+description: Copy-ready recipes for 14 common UI animations - button press, tab indicator, number counter, expanding cards, magnetic buttons, mouse spotlight, icon morphing, expanding buttons, slide direction, animated sorting, drag and drop, interruptible animations, animated undo, plus kawaii text. Use when the user asks to add, fix, or polish one of these specific effects, or says "animate these". Gives the technique, working code, timing, reduced-motion and interruption rules for each. Defers motion philosophy to Emil Kowalski's skills (animate, choreograph, gestures, interrupt-ui).
 ---
 
 # UI Motion Recipes
@@ -272,10 +272,37 @@ function remove(row) {
 
 Rules: the undo toast lives 5-8 s and also answers `Cmd/Ctrl+Z`. The restored row returns to its original index (do not append). Announce both actions in an `aria-live="polite"` region. Reduced motion: instant swap, the toast stays. Use Sonner for the toast (`pick-ui-library`). If the delete can fail server-side, restore the row and say so.
 
+## 14 Kawaii text
+
+Playful headings, loaders, empty states. Not for body text, not on frequent surfaces. Letters bounce in a wave and squish on landing.
+
+```html
+<h2 class="kawaii" aria-label="Hello friend"><span aria-hidden="true">
+  <span style="--i:0">H</span><span style="--i:1">e</span><span style="--i:2">l</span><span style="--i:3">l</span><span style="--i:4">o</span>
+</span></h2>
+```
+```css
+.kawaii { font-family: "Fredoka", "Baloo 2", "Nunito", ui-rounded, system-ui, sans-serif; font-weight: 600;
+          color: #ff6fb1; text-shadow: 0 2px 0 #fff, 0 4px 0 #ffd1e8; }
+.kawaii span span { display: inline-block; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .kawaii span span { animation: hop 1400ms var(--ease-out) infinite; animation-delay: calc(var(--i) * 70ms); }
+}
+@keyframes hop {
+  0%, 60%, 100% { transform: translateY(0) scale(1, 1); }
+  20%           { transform: translateY(-0.28em) scale(0.94, 1.08); }   /* stretch going up */
+  40%           { transform: translateY(0) scale(1.1, 0.88); }          /* squish on landing */
+  50%           { transform: translateY(0) scale(0.98, 1.02); }
+}
+```
+
+Rules: split into spans in JS or at build time (`text.split('')`, keep spaces as `&nbsp;`), set `aria-label` on the heading and `aria-hidden` on the split copy. Rounded font, 2-3 pastel colors, soft hard-edged shadow. Run once on enter or on hover for headings; loop only in a loader. Limit to about 20 letters (each letter is an animation). Reduced motion: static text.
+
 ---
 
 ## Delivery checklist
 
+0. Inspired by a named source? Rebuild the pattern; see `design-suite/references/inspiration.md`.
 1. Passed the `animate` frequency and purpose gate.
 2. Uses shared tokens, no new curves, no `transition: all`.
 3. Reduced motion, hover gating, and keyboard parity shipped with it.
